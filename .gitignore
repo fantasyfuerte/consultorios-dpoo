@@ -1,3 +1,5 @@
 *.class
 bin/
 run.sh
+.DS_Store
+
