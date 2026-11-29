@@ -11,24 +11,36 @@ direction TB
 	    -String nombre
 	    -String apellidos
 	    -String numeroIdentidad
-	    -LocalDate fechaInicioLaboral
       +String getNombre()
+      +String getApellidos()
+      +String getNumeroIdentidad()
+      +void setNombre(String nombre)
+      +void setApellidos(String apellidos)
+      +void setNumeroIdentidad(String numeroIdentidad)
     }
 
     class Medico {
 	    -String numeroRegistroMedico
 	    -LocalDate fechaInscripcionCMF
+	    +void setNumeroRegistroMedico(String numeroRegistroMedico)
+	    +void setFechaInscripcionCMF(LocalDate fechaInscripcionCMF)
     }
 
     class Enfermera {
 	    -boolean tieneLicenciatura
+	    -LocalDate fechaInicioLaboral
 	    -int aniosExperiencia
+	    +void setAniosExperiencia(int aniosExperiencia)
+      +void setFechaInicioLaboral(LocalDate fechaInicioLaboral)
     }
 
     class CMF {
 	    -int numero
 	    -String nombrePoliclinico
 	    -String nombreDirectorPoliclinico
+	    +void setNumero(int numero)
+	    +void setNombrePoliclinico(String nombrePoliclinico)
+	    +void setNombreDirectorPoliclinico(String nombreDirectorPoliclinico)
     }
 
     class Paciente {
@@ -36,12 +48,16 @@ direction TB
 	    -String nombre
 	    -String apellidos
 	    -int edad
-	    -Sexo sexo
 	    -ArrayList~String~ enfermedadesCronicas
 	    -boolean vacunacion
 	    -Boolean embarazada
 	    -LocalDate fechaUltimaPruebaCitologica
 	    +estaEnRiesgo() boolean
+	    +void setNumeroHistoriaClinica(String numeroHistoriaClinica)
+	    +void setEdad(int edad)
+	    +void setEmbarazada(Boolean embarazada)
+	    +void setFechaUltimaPruebaCitologica(LocalDate fechaUltimaPruebaCitologica)
+	    +void agregarEnfermedadCronica(String enfermedad)
     }
 
     class Sexo {
@@ -51,7 +67,7 @@ direction TB
 
     class HistoriaClinica {
 	    -String numero
-	    -ArrayList~Consulta~ consultas
+	    +void setNumero(String numero)
 	    +agregarConsulta(Consulta consulta) void
     }
 
@@ -61,22 +77,28 @@ direction TB
 	    -String tratamiento
 	    -ArrayList~String~ indicacionesComplementarias
 	    -boolean remitidoEspecialidad
+	    +void setFecha(LocalDate fecha)
+	    +void setDiagnostico(String diagnostico)
+	    +void setRemitidoEspecialidad(boolean remitidoEspecialidad)
+	    +void agregarIndicacionComplementaria(String indicacion)
     }
 
     class HojaDeCargo {
 	    -LocalDate fecha
-	    -ArrayList~RegistroAtencion~ registros
+	    +void setFecha(LocalDate fecha)
     }
 
     class RegistroAtencion {
 	    -String diagnostico
-	    -Paciente paciente
+	    +void setDiagnostico(String diagnostico)
     }
 
     class Analisis {
 	    -String tipo
 	    -LocalDate fecha
 	    -String resultado
+	    +void setTipo(String tipo)
+	    +void setResultado(String resultado)
     }
 
 	<<abstract>> Empleado
@@ -86,10 +108,10 @@ direction TB
     Empleado <|-- Enfermera
     CMF "1" --> "1" Medico
     CMF "1" --> "1" Enfermera
-    CMF "1" --* "0..*" Paciente
-    Paciente "1" --* "1" HistoriaClinica
+    CMF "1" *-- "0..*" Paciente
+    Paciente "1" *-- "1" HistoriaClinica
     HistoriaClinica "1" *-- "0..*" Consulta
     HistoriaClinica "1" --> "0..*" Analisis
     HojaDeCargo "1" *-- "0..*" RegistroAtencion
-    RegistroAtencion "*" --* "1" Paciente
+    RegistroAtencion "0..*" --> "1" Paciente
     Paciente --> Sexo

@@ -108,10 +108,10 @@ direction TB
     Empleado <|-- Enfermera
     CMF "1" --> "1" Medico
     CMF "1" --> "1" Enfermera
-    CMF "1" --* "0..*" Paciente
-    Paciente "1" --* "1" HistoriaClinica
+    CMF "1" *-- "0..*" Paciente
+    Paciente "1" *-- "1" HistoriaClinica
     HistoriaClinica "1" *-- "0..*" Consulta
     HistoriaClinica "1" --> "0..*" Analisis
     HojaDeCargo "1" *-- "0..*" RegistroAtencion
-    RegistroAtencion "*" --* "1" Paciente
+    RegistroAtencion "0..*" --> "1" Paciente
     Paciente --> Sexo
