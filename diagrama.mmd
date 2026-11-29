@@ -1,0 +1,117 @@
+---
+config:
+  fontFamily: '''Merriweather Variable'', serif'
+  theme: neutral
+  themeVariables:
+    fontFamily: '''Merriweather Variable'', serif'
+---
+classDiagram
+direction TB
+    class Empleado {
+	    -String nombre
+	    -String apellidos
+	    -String numeroIdentidad
+      +String getNombre()
+      +String getApellidos()
+      +String getNumeroIdentidad()
+      +void setNombre(String nombre)
+      +void setApellidos(String apellidos)
+      +void setNumeroIdentidad(String numeroIdentidad)
+    }
+
+    class Medico {
+	    -String numeroRegistroMedico
+	    -LocalDate fechaInscripcionCMF
+	    +void setNumeroRegistroMedico(String numeroRegistroMedico)
+	    +void setFechaInscripcionCMF(LocalDate fechaInscripcionCMF)
+    }
+
+    class Enfermera {
+	    -boolean tieneLicenciatura
+	    -LocalDate fechaInicioLaboral
+	    -int aniosExperiencia
+	    +void setAniosExperiencia(int aniosExperiencia)
+      +void setFechaInicioLaboral(LocalDate fechaInicioLaboral)
+    }
+
+    class CMF {
+	    -int numero
+	    -String nombrePoliclinico
+	    -String nombreDirectorPoliclinico
+	    +void setNumero(int numero)
+	    +void setNombrePoliclinico(String nombrePoliclinico)
+	    +void setNombreDirectorPoliclinico(String nombreDirectorPoliclinico)
+    }
+
+    class Paciente {
+	    -String numeroHistoriaClinica
+	    -String nombre
+	    -String apellidos
+	    -int edad
+	    -ArrayList~String~ enfermedadesCronicas
+	    -boolean vacunacion
+	    -Boolean embarazada
+	    -LocalDate fechaUltimaPruebaCitologica
+	    +estaEnRiesgo() boolean
+	    +void setNumeroHistoriaClinica(String numeroHistoriaClinica)
+	    +void setEdad(int edad)
+	    +void setEmbarazada(Boolean embarazada)
+	    +void setFechaUltimaPruebaCitologica(LocalDate fechaUltimaPruebaCitologica)
+	    +void agregarEnfermedadCronica(String enfermedad)
+    }
+
+    class Sexo {
+	    MASCULINO
+	    FEMENINO
+    }
+
+    class HistoriaClinica {
+	    -String numero
+	    +void setNumero(String numero)
+	    +agregarConsulta(Consulta consulta) void
+    }
+
+    class Consulta {
+	    -LocalDate fecha
+	    -String diagnostico
+	    -String tratamiento
+	    -ArrayList~String~ indicacionesComplementarias
+	    -boolean remitidoEspecialidad
+	    +void setFecha(LocalDate fecha)
+	    +void setDiagnostico(String diagnostico)
+	    +void setRemitidoEspecialidad(boolean remitidoEspecialidad)
+	    +void agregarIndicacionComplementaria(String indicacion)
+    }
+
+    class HojaDeCargo {
+	    -LocalDate fecha
+	    +void setFecha(LocalDate fecha)
+    }
+
+    class RegistroAtencion {
+	    -String diagnostico
+	    +void setDiagnostico(String diagnostico)
+    }
+
+    class Analisis {
+	    -String tipo
+	    -LocalDate fecha
+	    -String resultado
+	    +void setTipo(String tipo)
+	    +void setResultado(String resultado)
+    }
+
+	<<abstract>> Empleado
+	<<enum>> Sexo
+
+    Empleado <|-- Medico
+    Empleado <|-- Enfermera
+    CMF "1" --> "1" Medico
+    CMF "1" --> "1" Enfermera
+    CMF "1" *-- "0..*" Paciente
+    Paciente "1" *-- "1" HistoriaClinica
+    HistoriaClinica "1" *-- "0..*" Consulta
+    HistoriaClinica "1" --> "0..*" Analisis
+    HojaDeCargo "1" *-- "0..*" RegistroAtencion
+    RegistroAtencion "0..*" --> "1" Paciente
+    Paciente --> Sexo
