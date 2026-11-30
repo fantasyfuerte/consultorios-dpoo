@@ -126,4 +126,10 @@ public class Paciente {
   public void agregarEnfermedadCronica(String enfermedad) {
     this.enfermedadesCronicas.add(enfermedad);
   }
+
+  @Override
+  public String toString() {
+    String numero = historiaClinica == null ? "?" : historiaClinica.getNumero();
+    return numero + "-" + nombre + " " + apellidos;
+  }
 }
