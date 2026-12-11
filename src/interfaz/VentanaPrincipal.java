@@ -256,19 +256,40 @@ public class VentanaPrincipal extends JFrame {
   }
 
   private void guardarCMF() {
-    try {
-      cmf.setNumero(Integer.parseInt(txtNumeroCMF.getText().trim()));
-      cmf.setNombrePoliclinico(txtPoliclinico.getText().trim());
-      cmf.setNombreDirectorPoliclinico(txtDirector.getText().trim());
+    String numeroTexto = txtNumeroCMF.getText().trim();
+    String policlinico = txtPoliclinico.getText().trim();
+    String director = txtDirector.getText().trim();
 
-      String aviso = "";
-      if (cmf.getMedico() == null) {
-        aviso += "\nNo se ha agregado medico.";
-      }
-      if (cmf.getEnfermera() == null) {
-        aviso += "\nNo se ha agregado enfermera.";
-      }
-      JOptionPane.showMessageDialog(this, "CMF guardado correctamente." + aviso);
+    String faltantes = "";
+    if (numeroTexto.isEmpty()) {
+      faltantes += "\n- Numero de CMF";
+    }
+    if (policlinico.isEmpty()) {
+      faltantes += "\n- Policlinico";
+    }
+    if (director.isEmpty()) {
+      faltantes += "\n- Director";
+    }
+    if (cmf.getMedico() == null) {
+      faltantes += "\n- Medico";
+    }
+    if (cmf.getEnfermera() == null) {
+      faltantes += "\n- Enfermera";
+    }
+    if (!faltantes.isEmpty()) {
+      JOptionPane.showMessageDialog(
+          this,
+          "Faltan datos obligatorios:" + faltantes,
+          "Datos incompletos",
+          JOptionPane.WARNING_MESSAGE);
+      return;
+    }
+
+    try {
+      cmf.setNumero(Integer.parseInt(numeroTexto));
+      cmf.setNombrePoliclinico(policlinico);
+      cmf.setNombreDirectorPoliclinico(director);
+      JOptionPane.showMessageDialog(this, "CMF guardado correctamente.");
     } catch (NumberFormatException ex) {
       JOptionPane.showMessageDialog(
           this, "El numero de CMF debe ser un numero.", "Dato invalido", JOptionPane.ERROR_MESSAGE);
