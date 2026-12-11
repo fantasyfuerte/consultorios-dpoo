@@ -20,9 +20,9 @@ public class Paciente {
   public Paciente(
       String numeroHistoriaClinica, String nombre, String apellidos, int edad, Sexo sexo) {
     this.numeroHistoriaClinica = numeroHistoriaClinica;
-    this.nombre = nombre;
+    setNombre(nombre);
     this.apellidos = apellidos;
-    this.edad = edad;
+    setEdad(edad);
     this.sexo = sexo;
   }
 
@@ -92,7 +92,10 @@ public class Paciente {
   }
 
   public void setNombre(String nombre) {
-    this.nombre = nombre;
+    if (nombre == null || nombre.trim().isEmpty()) {
+      throw new IllegalArgumentException("El nombre es obligatorio.");
+    }
+    this.nombre = nombre.trim();
   }
 
   public void setApellidos(String apellidos) {
@@ -100,6 +103,9 @@ public class Paciente {
   }
 
   public void setEdad(int edad) {
+    if (edad < 0 || edad > 120) {
+      throw new IllegalArgumentException("La edad debe estar entre 0 y 120 anios.");
+    }
     this.edad = edad;
   }
 
@@ -112,6 +118,11 @@ public class Paciente {
   }
 
   public void setFechaUltimaPruebaCitologica(LocalDate fechaUltimaPruebaCitologica) {
+    if (fechaUltimaPruebaCitologica != null
+        && fechaUltimaPruebaCitologica.isAfter(LocalDate.now())) {
+      throw new IllegalArgumentException(
+          "La fecha de la ultima prueba citologica no puede ser futura.");
+    }
     this.fechaUltimaPruebaCitologica = fechaUltimaPruebaCitologica;
   }
 

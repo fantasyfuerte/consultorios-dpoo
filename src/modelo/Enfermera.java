@@ -17,8 +17,8 @@ public class Enfermera extends Empleado {
       int aniosExperiencia) {
     super(nombre, apellidos, numeroIdentidad);
     this.tieneLicenciatura = tieneLicenciatura;
-    this.fechaInicioLaboral = fechaInicioLaboral;
-    this.aniosExperiencia = aniosExperiencia;
+    setFechaInicioLaboral(fechaInicioLaboral);
+    setAniosExperiencia(aniosExperiencia);
   }
 
   public boolean isTieneLicenciatura() {
@@ -38,10 +38,19 @@ public class Enfermera extends Empleado {
   }
 
   public void setAniosExperiencia(int aniosExperiencia) {
+    if (aniosExperiencia <= 0) {
+      throw new IllegalArgumentException("Los anios de experiencia deben ser mayores que 0.");
+    }
     this.aniosExperiencia = aniosExperiencia;
   }
 
   public void setFechaInicioLaboral(LocalDate fechaInicioLaboral) {
+    if (fechaInicioLaboral == null) {
+      throw new IllegalArgumentException("La fecha de inicio laboral es obligatoria.");
+    }
+    if (fechaInicioLaboral.isAfter(LocalDate.now())) {
+      throw new IllegalArgumentException("La fecha de inicio laboral no puede ser futura.");
+    }
     this.fechaInicioLaboral = fechaInicioLaboral;
   }
 }

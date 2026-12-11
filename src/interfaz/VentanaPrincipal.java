@@ -314,6 +314,9 @@ public class VentanaPrincipal extends JFrame {
     } catch (DateTimeParseException ex) {
       JOptionPane.showMessageDialog(
           this, "Fecha invalida. Use aaaa-mm-dd.", "Dato invalido", JOptionPane.ERROR_MESSAGE);
+    } catch (IllegalArgumentException ex) {
+      JOptionPane.showMessageDialog(
+          this, ex.getMessage(), "Dato invalido", JOptionPane.ERROR_MESSAGE);
     }
   }
 
@@ -367,6 +370,9 @@ public class VentanaPrincipal extends JFrame {
     } catch (DateTimeParseException ex) {
       JOptionPane.showMessageDialog(
           this, "Fecha invalida. Use aaaa-mm-dd.", "Dato invalido", JOptionPane.ERROR_MESSAGE);
+    } catch (IllegalArgumentException ex) {
+      JOptionPane.showMessageDialog(
+          this, ex.getMessage(), "Dato invalido", JOptionPane.ERROR_MESSAGE);
     }
   }
 
@@ -424,6 +430,9 @@ public class VentanaPrincipal extends JFrame {
     } catch (DateTimeParseException ex) {
       JOptionPane.showMessageDialog(
           this, "Fecha invalida. Use aaaa-mm-dd.", "Dato invalido", JOptionPane.ERROR_MESSAGE);
+    } catch (IllegalArgumentException ex) {
+      JOptionPane.showMessageDialog(
+          this, ex.getMessage(), "Dato invalido", JOptionPane.ERROR_MESSAGE);
     }
   }
 
@@ -487,6 +496,9 @@ public class VentanaPrincipal extends JFrame {
     } catch (DateTimeParseException ex) {
       JOptionPane.showMessageDialog(
           this, "Fecha invalida. Use aaaa-mm-dd.", "Dato invalido", JOptionPane.ERROR_MESSAGE);
+    } catch (IllegalArgumentException ex) {
+      JOptionPane.showMessageDialog(
+          this, ex.getMessage(), "Dato invalido", JOptionPane.ERROR_MESSAGE);
     }
   }
 

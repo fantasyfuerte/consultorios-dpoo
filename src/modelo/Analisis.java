@@ -10,7 +10,7 @@ public class Analisis {
 
   public Analisis(String tipo, LocalDate fecha, String resultado) {
     this.tipo = tipo;
-    this.fecha = fecha;
+    setFecha(fecha);
     this.resultado = resultado;
   }
 
@@ -31,6 +31,12 @@ public class Analisis {
   }
 
   public void setFecha(LocalDate fecha) {
+    if (fecha == null) {
+      throw new IllegalArgumentException("La fecha del analisis es obligatoria.");
+    }
+    if (fecha.isAfter(LocalDate.now())) {
+      throw new IllegalArgumentException("La fecha del analisis no puede ser futura.");
+    }
     this.fecha = fecha;
   }
 

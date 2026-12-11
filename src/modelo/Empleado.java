@@ -9,9 +9,9 @@ public abstract class Empleado {
   public Empleado() {}
 
   public Empleado(String nombre, String apellidos, String numeroIdentidad) {
-    this.nombre = nombre;
+    setNombre(nombre);
     this.apellidos = apellidos;
-    this.numeroIdentidad = numeroIdentidad;
+    setNumeroIdentidad(numeroIdentidad);
   }
 
   public String getNombre() {
@@ -27,7 +27,10 @@ public abstract class Empleado {
   }
 
   public void setNombre(String nombre) {
-    this.nombre = nombre;
+    if (nombre == null || nombre.trim().isEmpty()) {
+      throw new IllegalArgumentException("El nombre es obligatorio.");
+    }
+    this.nombre = nombre.trim();
   }
 
   public void setApellidos(String apellidos) {
@@ -35,6 +38,11 @@ public abstract class Empleado {
   }
 
   public void setNumeroIdentidad(String numeroIdentidad) {
-    this.numeroIdentidad = numeroIdentidad;
+    String valor = numeroIdentidad == null ? null : numeroIdentidad.trim();
+    if (valor == null || !valor.matches("\\d{11}")) {
+      throw new IllegalArgumentException(
+          "El numero de identidad debe tener 11 digitos.");
+    }
+    this.numeroIdentidad = valor;
   }
 }

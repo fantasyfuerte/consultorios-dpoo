@@ -10,7 +10,7 @@ public class HojaDeCargo {
 
   public HojaDeCargo(LocalDate fecha) {
     this.registros = new ArrayList<RegistroAtencion>();
-    this.fecha = fecha;
+    setFecha(fecha);
   }
 
   public LocalDate getFecha() {
@@ -22,6 +22,12 @@ public class HojaDeCargo {
   }
 
   public void setFecha(LocalDate fecha) {
+    if (fecha == null) {
+      throw new IllegalArgumentException("La fecha de la hoja de cargo es obligatoria.");
+    }
+    if (fecha.isAfter(LocalDate.now())) {
+      throw new IllegalArgumentException("La fecha de la hoja de cargo no puede ser futura.");
+    }
     this.fecha = fecha;
   }
 

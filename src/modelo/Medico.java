@@ -15,7 +15,7 @@ public class Medico extends Empleado {
       LocalDate fechaInscripcionCMF) {
     super(nombre, apellidos, numeroIdentidad);
     this.numeroRegistroMedico = numeroRegistroMedico;
-    this.fechaInscripcionCMF = fechaInscripcionCMF;
+    setFechaInscripcionCMF(fechaInscripcionCMF);
   }
 
   public String getNumeroRegistroMedico() {
@@ -31,6 +31,13 @@ public class Medico extends Empleado {
   }
 
   public void setFechaInscripcionCMF(LocalDate fechaInscripcionCMF) {
+    if (fechaInscripcionCMF == null) {
+      throw new IllegalArgumentException("La fecha de inscripcion en el CMF es obligatoria.");
+    }
+    if (fechaInscripcionCMF.isAfter(LocalDate.now())) {
+      throw new IllegalArgumentException(
+          "La fecha de inscripcion en el CMF no puede ser futura.");
+    }
     this.fechaInscripcionCMF = fechaInscripcionCMF;
   }
 }

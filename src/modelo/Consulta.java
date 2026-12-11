@@ -13,7 +13,7 @@ public class Consulta {
 
   public Consulta(LocalDate fecha, String diagnostico, String tratamiento) {
     this.indicacionesComplementarias = new ArrayList<String>();
-    this.fecha = fecha;
+    setFecha(fecha);
     this.diagnostico = diagnostico;
     this.tratamiento = tratamiento;
   }
@@ -39,6 +39,12 @@ public class Consulta {
   }
 
   public void setFecha(LocalDate fecha) {
+    if (fecha == null) {
+      throw new IllegalArgumentException("La fecha de la consulta es obligatoria.");
+    }
+    if (fecha.isAfter(LocalDate.now())) {
+      throw new IllegalArgumentException("La fecha de la consulta no puede ser futura.");
+    }
     this.fecha = fecha;
   }
 
