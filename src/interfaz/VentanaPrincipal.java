@@ -40,6 +40,8 @@ public class VentanaPrincipal extends JFrame {
   private final JTextField txtDirector = Estilo.campo(15);
   private final JLabel lblMedico = Estilo.valor("Sin asignar");
   private final JLabel lblEnfermera = Estilo.valor("Sin asignar");
+  private final JButton btnGuardarCMF = Estilo.botonPrimario("Guardar CMF");
+  private boolean cmfGuardado = false;
 
   private final JTextField txtHistoria = Estilo.campo(10);
   private final JTextField txtNombre = Estilo.campo(15);
@@ -122,14 +124,13 @@ public class VentanaPrincipal extends JFrame {
     contenido.add(formulario, BorderLayout.NORTH);
     contenido.add(personal, BorderLayout.CENTER);
 
-    JButton guardar = Estilo.botonPrimario("Guardar CMF");
-    guardar.addActionListener(e -> guardarCMF());
+    btnGuardarCMF.addActionListener(e -> guardarCMF());
 
     JPanel panel = new JPanel(new BorderLayout(0, 14));
     panel.setOpaque(false);
     panel.setBorder(BorderFactory.createEmptyBorder(18, 18, 18, 18));
     panel.add(contenido, BorderLayout.NORTH);
-    panel.add(Estilo.accionesDerecha(guardar), BorderLayout.SOUTH);
+    panel.add(Estilo.accionesDerecha(btnGuardarCMF), BorderLayout.SOUTH);
     return panel;
   }
 
@@ -306,7 +307,13 @@ public class VentanaPrincipal extends JFrame {
       cmf.setNumero(Integer.parseInt(numeroTexto));
       cmf.setNombrePoliclinico(policlinico);
       cmf.setNombreDirectorPoliclinico(director);
-      JOptionPane.showMessageDialog(this, "CMF guardado correctamente.");
+      if (cmfGuardado) {
+        JOptionPane.showMessageDialog(this, "CMF actualizado correctamente.");
+      } else {
+        cmfGuardado = true;
+        btnGuardarCMF.setText("Editar CMF");
+        JOptionPane.showMessageDialog(this, "CMF guardado correctamente.");
+      }
     } catch (NumberFormatException ex) {
       JOptionPane.showMessageDialog(
           this, "El numero de CMF debe ser un numero.", "Dato invalido", JOptionPane.ERROR_MESSAGE);
