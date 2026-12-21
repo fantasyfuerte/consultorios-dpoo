@@ -2,4 +2,5 @@
 bin/
 run.sh
 .DS_Store
+dist/
 
