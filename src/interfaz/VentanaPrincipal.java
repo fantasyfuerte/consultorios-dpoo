@@ -68,6 +68,9 @@ public class VentanaPrincipal extends JFrame {
   private final JTextField txtDiagnosticoRegistro = Estilo.campo(15);
   private final DefaultTableModel modeloRegistros =
       new DefaultTableModel(new Object[] {"Fecha", "Paciente", "Diagnostico"}, 0);
+  private final DefaultTableModel modeloConsultas =
+      new DefaultTableModel(
+          new Object[] {"Fecha", "Paciente", "Diagnostico", "Tratamiento", "Remitido"}, 0);
 
   public VentanaPrincipal() {
     super("Consultorio - CMF");
@@ -219,12 +222,26 @@ public class VentanaPrincipal extends JFrame {
     JButton guardar = Estilo.botonPrimario("Guardar consulta");
     guardar.addActionListener(e -> guardarConsulta());
 
-    JPanel panel = new JPanel(new BorderLayout(0, 14));
+    JPanel izquierda = new JPanel(new BorderLayout(0, 12));
+    izquierda.setOpaque(false);
+    izquierda.add(formulario, BorderLayout.NORTH);
+    izquierda.add(indicacionesCard, BorderLayout.CENTER);
+    izquierda.add(Estilo.accionesDerecha(guardar), BorderLayout.SOUTH);
+
+    JTable tabla = new JTable(modeloConsultas);
+    Estilo.estilizarTabla(tabla);
+    JPanel tablaCard = Estilo.tarjeta(new BorderLayout(0, 8));
+    tablaCard.add(Estilo.tituloSeccion("Consultas registradas"), BorderLayout.NORTH);
+    tablaCard.add(Estilo.scroll(tabla), BorderLayout.CENTER);
+
+    JSplitPane split = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT, izquierda, tablaCard);
+    Estilo.estilizarSplit(split);
+    split.setDividerLocation(480);
+
+    JPanel panel = new JPanel(new BorderLayout());
     panel.setOpaque(false);
     panel.setBorder(BorderFactory.createEmptyBorder(18, 18, 18, 18));
-    panel.add(formulario, BorderLayout.NORTH);
-    panel.add(indicacionesCard, BorderLayout.CENTER);
-    panel.add(Estilo.accionesDerecha(guardar), BorderLayout.SOUTH);
+    panel.add(split, BorderLayout.CENTER);
     return panel;
   }
 
@@ -469,6 +486,17 @@ public class VentanaPrincipal extends JFrame {
     modeloEnfermedades.clear();
   }
 
+  private void agregarConsultaTabla(Consulta consulta, Paciente paciente) {
+    modeloConsultas.addRow(
+        new Object[] {
+          consulta.getFecha(),
+          paciente.getNombre() + " " + paciente.getApellidos(),
+          consulta.getDiagnostico(),
+          consulta.getTratamiento(),
+          consulta.isRemitidoEspecialidad() ? "Si" : "No"
+        });
+  }
+
   private void refrescarPacientes() {
     cmbPacienteConsulta.removeAllItems();
     cmbPacienteRegistro.removeAllItems();
@@ -506,6 +534,7 @@ public class VentanaPrincipal extends JFrame {
         consulta.agregarIndicacionComplementaria(modeloIndicaciones.get(i));
       }
       paciente.getHistoriaClinica().agregarConsulta(consulta);
+      agregarConsultaTabla(consulta, paciente);
 
       modeloIndicaciones.clear();
       txtFechaConsulta.setText("");
