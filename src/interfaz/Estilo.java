@@ -147,6 +147,10 @@ public final class Estilo {
   }
 
   public static JPanel cabecera(String titulo, String subtitulo) {
+    return cabecera(titulo, subtitulo, null);
+  }
+
+  public static JPanel cabecera(String titulo, String subtitulo, JComponent accion) {
     JPanel panel =
         new JPanel(new BorderLayout()) {
           private static final long serialVersionUID = 1L;
@@ -180,7 +184,15 @@ public final class Estilo {
     JLabel lblFecha = new JLabel(LocalDate.now().format(DateTimeFormatter.ofPattern("dd/MM/yyyy")));
     lblFecha.setFont(FUENTE_NEGRITA);
     lblFecha.setForeground(Color.WHITE);
-    panel.add(lblFecha, BorderLayout.EAST);
+    if (accion == null) {
+      panel.add(lblFecha, BorderLayout.EAST);
+    } else {
+      JPanel derecha = new JPanel(new FlowLayout(FlowLayout.RIGHT, 12, 0));
+      derecha.setOpaque(false);
+      derecha.add(lblFecha);
+      derecha.add(accion);
+      panel.add(derecha, BorderLayout.EAST);
+    }
     return panel;
   }
 

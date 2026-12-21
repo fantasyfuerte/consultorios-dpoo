@@ -90,8 +90,11 @@ public class VentanaPrincipal extends JFrame {
 
     JPanel raiz = new JPanel(new BorderLayout());
     raiz.setBackground(Estilo.FONDO);
+    JButton btnDemo = Estilo.botonSecundario("Cargar datos de ejemplo");
+    btnDemo.addActionListener(e -> cargarDatosEjemplo());
     raiz.add(
-        Estilo.cabecera("Consultorio CMF", "Gestion de pacientes, consultas y hoja de cargo"),
+        Estilo.cabecera(
+            "Consultorio CMF", "Gestion de pacientes, consultas y hoja de cargo", btnDemo),
         BorderLayout.NORTH);
 
     JPanel centro = new JPanel(new BorderLayout());
@@ -493,6 +496,98 @@ public class VentanaPrincipal extends JFrame {
     modeloEnfermedades.clear();
   }
 
+  private void cargarDatosEjemplo() {
+    if (cmfGuardado) {
+      int opcion =
+          JOptionPane.showConfirmDialog(
+              this,
+              "Esto reemplaza los datos actuales. Continuar?",
+              "Cargar datos de ejemplo",
+              JOptionPane.YES_NO_OPTION,
+              JOptionPane.QUESTION_MESSAGE);
+      if (opcion != JOptionPane.YES_OPTION) {
+        return;
+      }
+    }
+
+    cmf.getPacientes().clear();
+    hoja.getRegistros().clear();
+    modeloPacientes.setRowCount(0);
+    modeloRegistros.setRowCount(0);
+    modeloConsultas.setRowCount(0);
+
+    LocalDate hoy = LocalDate.now();
+
+    txtNumeroCMF.setText("1");
+    txtPoliclinico.setText("Policlinico Central");
+    txtDirector.setText("Dra. Ana Ramirez");
+    cmf.setNumero(1);
+    cmf.setNombrePoliclinico("Policlinico Central");
+    cmf.setNombreDirectorPoliclinico("Dra. Ana Ramirez");
+
+    Medico medico =
+        new Medico("Carlos", "Perez", "85010112345", "RM-1024", hoy.minusYears(5));
+    cmf.setMedico(medico);
+    lblMedico.setText(medico.getNombre() + " " + medico.getApellidos());
+    lblMedico.setForeground(Estilo.PRIMARIO);
+
+    Enfermera enfermera =
+        new Enfermera("Maria", "Gomez", "87020223456", true, hoy.minusYears(4), 6);
+    cmf.setEnfermera(enfermera);
+    lblEnfermera.setText(enfermera.getNombre() + " " + enfermera.getApellidos());
+    lblEnfermera.setForeground(Estilo.PRIMARIO);
+
+    Paciente paciente1 = new Paciente("HC-001", "Juan", "Lopez", 68, Sexo.MASCULINO);
+    paciente1.setVacunacion(true);
+    paciente1.agregarEnfermedadCronica("Hipertension");
+    paciente1.setHistoriaClinica(new HistoriaClinica("HC-001"));
+
+    Paciente paciente2 = new Paciente("HC-002", "Laura", "Diaz", 34, Sexo.FEMENINO);
+    paciente2.setVacunacion(true);
+    paciente2.setEmbarazada(true);
+    paciente2.setFechaUltimaPruebaCitologica(hoy.minusYears(1));
+    paciente2.setHistoriaClinica(new HistoriaClinica("HC-002"));
+
+    Paciente paciente3 = new Paciente("HC-003", "Pedro", "Santos", 45, Sexo.MASCULINO);
+    paciente3.setVacunacion(true);
+    paciente3.setHistoriaClinica(new HistoriaClinica("HC-003"));
+
+    agregarPacienteEjemplo(paciente1);
+    agregarPacienteEjemplo(paciente2);
+    agregarPacienteEjemplo(paciente3);
+
+    Consulta consulta1 =
+        new Consulta(hoy.minusDays(2), "Hipertension arterial", "Enalapril 10 mg");
+    consulta1.agregarIndicacionComplementaria("Control de presion arterial");
+    paciente1.getHistoriaClinica().agregarConsulta(consulta1);
+    agregarConsultaTabla(consulta1, paciente1);
+
+    Consulta consulta2 = new Consulta(hoy.minusDays(1), "Control prenatal", "Acido folico");
+    consulta2.setRemitidoEspecialidad(true);
+    paciente2.getHistoriaClinica().agregarConsulta(consulta2);
+    agregarConsultaTabla(consulta2, paciente2);
+
+    agregarRegistroEjemplo("Control de presion arterial", paciente1);
+    agregarRegistroEjemplo("Control prenatal", paciente2);
+
+    refrescarPacientes();
+
+    cmfGuardado = true;
+    btnGuardarCMF.setText("Editar CMF");
+    JOptionPane.showMessageDialog(this, "Datos de ejemplo cargados.");
+  }
+
+  private void agregarPacienteEjemplo(Paciente paciente) {
+    cmf.agregarPaciente(paciente);
+    modeloPacientes.addRow(
+        new Object[] {
+          paciente.getNumeroHistoriaClinica(),
+          paciente.getNombre() + " " + paciente.getApellidos(),
+          paciente.getEdad(),
+          paciente.estaEnRiesgo() ? "Si" : "No"
+        });
+  }
+
   private void agregarConsultaTabla(Consulta consulta, Paciente paciente) {
     modeloConsultas.addRow(
         new Object[] {
@@ -501,6 +596,14 @@ public class VentanaPrincipal extends JFrame {
           consulta.getDiagnostico(),
           consulta.getTratamiento(),
           consulta.isRemitidoEspecialidad() ? "Si" : "No"
+        });
+  }
+
+  private void agregarRegistroEjemplo(String diagnostico, Paciente paciente) {
+    hoja.agregarRegistro(new RegistroAtencion(diagnostico, paciente));
+    modeloRegistros.addRow(
+        new Object[] {
+          hoja.getFecha(), paciente.getNombre() + " " + paciente.getApellidos(), diagnostico
         });
   }
 
